@@ -160,7 +160,11 @@ JMain.param = function(obj, traditional = false, parent = false) {
                 if (Array.isArray(obj[key])) {
                     for (const [i, v] of obj[key].entries()) {
                         if (typeof v === 'object') {
-                            r.push(JMain.param(v, traditional, parent ? parent + '[' + key + '][' + i + ']' : key + '[' + i + ']'));
+                            if (obj[key] === null) {
+                                r.push( (parent ? parent + '[' + key + ']' : key) + '=' )
+                            } else {
+                                r.push(JMain.param(v, traditional, parent ? parent + '[' + key + '][' + i + ']' : key + '[' + i + ']'));
+                            }
                         } else {
                             r.push( (parent ? parent + '[' + key + ']' : key) + '[]=' + encodeURIComponent(v.toString()));
                         }

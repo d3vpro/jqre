@@ -1581,7 +1581,11 @@ function jqre() {
                             }
                         }
                     } else if (typeof obj[key] === 'object') {
-                        r.push(JMain.param(obj[key], traditional, parent ? parent + '[' + key + ']' : key));
+                        if (obj[key] === null) {
+                            r.push( (parent ? parent + '[' + key + ']' : key) + '=' );
+                        } else {
+                            r.push(JMain.param(obj[key], traditional, parent ? parent + '[' + key + ']' : key));
+                        }
                     } else {
                         r.push( (parent ? parent + '[' + key + ']' : key) + '=' + encodeURIComponent(obj[key].toString()));
                     }
@@ -1856,7 +1860,7 @@ function jqre() {
             }
             return selector;
         },
-        VERSION: '2.0.2'
+        VERSION: '2.0.3'
     }
 
 
