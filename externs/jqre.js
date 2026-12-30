@@ -18,6 +18,6 @@ $._internal = {
     JNode: JNode,
     getComputedCss: function(el, propertyName) {},
     fixSelector: function(selector) {},
-    VERSION: '3'
+    VERSION: '2.0.3'
 }
 */
